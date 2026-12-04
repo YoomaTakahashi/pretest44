@@ -27,13 +27,21 @@ services:
       - backend_node_modules:/app/node_modules
     environment:
       DB_HOST: mysql
+<<<<<<< HEAD
+      DB_USER: root 
+=======
       DB_ROOT: root
+>>>>>>> d9a84d204faa3c33240392d9111a84342a80d2ba
       DB_PASSWORD: 1234
       DB_DATABASE: "pretest44"
       JWT_SECRET: "Tee&Kate"
       CHOKIDAR_USEPOLLING: true
     networks: ["app-networks"]
+<<<<<<< HEAD
+  
+=======
 
+>>>>>>> d9a84d204faa3c33240392d9111a84342a80d2ba
   phpmyadmin:
     image: phpmyadmin
     depends_on:
@@ -46,7 +54,11 @@ services:
       PMA_USER: root
       PMA_PASSWORD: 1234
     networks: ["app-networks"]
+<<<<<<< HEAD
+
+=======
   
+>>>>>>> d9a84d204faa3c33240392d9111a84342a80d2ba
   mysql:
     image: mysql
     container_name: MYSQL_Container
