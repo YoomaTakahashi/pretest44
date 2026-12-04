@@ -46,7 +46,7 @@
                                         </v-col>
                                     </v-row>
                                 </v-form>
-                                <p class="text-center">หากมีบัญชีอยู่แล้ว <nuxt-link to="/" class="text-red-lighten">เข้าสู่ระบบ</nuxt-link></p>
+                                <p class="text-center">หากมีบัญชีอยู่แล้ว <nuxt-link to="/" class="text-red-lighten-2">เข้าสู่ระบบ</nuxt-link></p>
                             </v-card-text>
                         </v-card>
                     </v-col>
@@ -118,5 +118,70 @@ const saveMember = async()=>{
 </script>
 
 <style scoped>
+.bg-style{
+    background: linear-gradient(135deg,white 0%,rgb(255, 220, 221) 30%,rgb(199, 237, 255) 70% );
+}
 
+.btn-style{
+    background: linear-gradient(135deg,rgb(255, 75, 84) 30%,rgb(255, 89, 125) 70% );
+}
+
+.btn-style:hover{
+    background: linear-gradient(135deg,rgb(255, 75, 84) 30%,rgb(255, 89, 125) 70% );
+    box-shadow: 0px 3px 10px 3px pink;
+}
+
+.btn-style:active{
+    background: linear-gradient(135deg,rgb(255, 75, 84) 30%,rgb(255, 89, 125) 70% );
+    transform: scale(0.90);
+}
+
+.logo-float{
+    animation: float 2s linear infinite;
+}
+
+.logo-box{
+    position: relative;
+    display: flex;
+    width: 195px;
+    height: 195px;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-ring{
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-bottom-color: rgb(255, 55, 55);
+    border-top-color: rgb(101, 186, 255);
+    border-radius: 50%;
+    animation: spin 2s linear infinite;
+}
+
+.shake{
+    animation: shake 0.3s ease-in-out ;
+}
+
+.blink{
+    animation: blink 1s linear infinite;
+}
+
+@keyframes float {
+    50% {transform: translateY(-6px);}
+    50% {transform: translateY(6px);}
+}
+
+@keyframes shake {
+    50% {transform: translateX(-6px);}
+    50% {transform: translateX(6px);}
+}
+
+@keyframes spin {
+    to {transform: rotate(360deg);}
+}
+
+@keyframes blink {
+    to {opacity: 0.2;}
+}
 </style>

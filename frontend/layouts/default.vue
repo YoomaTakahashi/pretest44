@@ -9,7 +9,7 @@
             <v-btn variant="text" @click="logout" icon="mdi-logout"></v-btn>
         </v-app-bar>
 
-        <v-navigation-drawer app color="#404040" width="260" v-model="drawer" :temporary="isMobile" :permanent="!isMobile" >
+        <v-navigation-drawer class="no-p" app color="#404040" width="260" v-model="drawer" :temporary="isMobile" :permanent="!isMobile" >
             <v-list density="comfortable">
                 <v-list-item>
                     <v-list-item-title class="font-weight-bold">NTC EVALUATION SYSTEM</v-list-item-title>
@@ -29,7 +29,7 @@
             </v-list>
         </v-navigation-drawer>
 
-        <v-main>
+        <v-main class="print-full">
             <v-container fluid class="py-2">
                 <slot></slot>
             </v-container>

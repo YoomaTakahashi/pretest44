@@ -44,7 +44,7 @@
                                         </v-col>
                                     </v-row>
                                 </v-form>
-                                <!-- <p class="text-center">หากมีบัญชีอยู่แล้ว <nuxt-link to="/" class="text-red-lighten">เข้าสู่ระบบ</nuxt-link></p> -->
+                                <!-- <p class="text-center">หากมีบัญชีอยู่แล้ว <nuxt-link to="/" class="text-red-lighten-2">เข้าสู่ระบบ</nuxt-link></p> -->
                             </v-card-text>
                         </v-card>
                     </v-col>

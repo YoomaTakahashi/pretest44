@@ -12,8 +12,8 @@
                                         <v-img src="/img/logo.png" width="150" height="150"></v-img>
                                     </v-sheet>
                                 </div>
-                                <div class="text-display font-weight-bold">
-                                    <span class="text-blue-grey-darken-3">ระบบประเมิน ๐ บุคลากร</span><span class="text-red-lighten-2">NTC Evaluation System</span>
+                                <div class="text-title-large font-weight-bold">
+                                    <span class="text-blue-grey-darken-3 me-4">ระบบประเมินบุคลากร</span><span class="text-red-lighten-2">NTC Evaluation System</span>
                                 </div>
                                 <div class="text-body-medium text-medium-emphasis mb-4">วิทยาลัยเทคนิคน่าน</div>
 
@@ -25,7 +25,7 @@
                                     </v-chip>
                                 </ClientOnly>
 
-                                <v-card variant="outlined" color="#647687" class="bg-white pa-4 d-none d-md-block" >
+                                <v-card variant="outlined" color="#647687" rounded="xl" elevation="3" class="bg-white pa-4 d-none d-md-block" >
                                     <v-list bg-color="transparent">
                                         <v-list-item v-for="r in roles" :key="r.title" :title="r.title" :subtitle="r.detail" :prepend-icon="r.icon" class="text-black px-0"></v-list-item>
                                     </v-list>
@@ -42,7 +42,7 @@
                             </div>
                             <div class="text-body-medium text-medium-emphasis">กรุณาเข้าสู่ระบบเพื่อใช้งาน</div>
 
-                            <v-alert class="my-4 shake" v-if="error" type="error" density="compact">{{ error }}</v-alert>
+                            <v-alert class="my-4 shake" v-if="error" type="error" density="compact" variant="tonal">{{ error }}</v-alert>
 
                             <v-form class="mt-3" @submit.prevent="login">
                                 <v-row>
@@ -67,7 +67,7 @@
                                     </v-col>
                                 </v-row>
                             </v-form>
-                            <p class="text-center">หากไม่มีบัญชี <nuxt-link to="/regis" class="text-red-lighten">สมัครสมาชิก</nuxt-link></p>
+                            <p class="text-center">หากไม่มีบัญชี <nuxt-link to="/regis" class="text-red-lighten-2">สมัครสมาชิก</nuxt-link></p>
                         </v-card>
                     </v-col>
                 </v-row>
@@ -160,5 +160,71 @@ const login = async()=>{
 </script>
 
 <style scoped>
+.bg-style{
+    background: linear-gradient(135deg,white 0%,rgb(255, 220, 221) 30%,rgb(199, 237, 255) 70% );
+}
+
+.btn-style{
+    background: linear-gradient(135deg,rgb(255, 75, 84) 30%,rgb(255, 89, 125) 70% );
+}
+
+.btn-style:hover{
+    background: linear-gradient(135deg,rgb(255, 75, 84) 30%,rgb(255, 89, 125) 70% );
+    box-shadow: 0px 3px 10px 3px pink;
+}
+
+.btn-style:active{
+    background: linear-gradient(135deg,rgb(255, 75, 84) 30%,rgb(255, 89, 125) 70% );
+    transform: scale(0.90);
+}
+
+.logo-float{
+    animation: float 2s linear infinite;
+}
+
+.logo-box{
+    position: relative;
+    display: flex;
+    width: 195px;
+    height: 195px;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-ring{
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-bottom-color: rgb(255, 55, 55);
+    border-top-color: rgb(101, 186, 255);
+    border-radius: 50%;
+    animation: spin 2s linear infinite;
+}
+
+.shake{
+    animation: shake 0.3s ease-in-out ;
+}
+
+.blink{
+    animation: blink 1s linear infinite;
+}
+
+@keyframes float {
+    50% {transform: translateY(-6px);}
+    50% {transform: translateY(6px);}
+}
+
+@keyframes shake {
+    50% {transform: translateX(-6px);}
+    50% {transform: translateX(6px);}
+}
+
+@keyframes spin {
+    to {transform: rotate(360deg);}
+}
+
+@keyframes blink {
+    to {opacity: 0.2;}
+}
 
 </style>
