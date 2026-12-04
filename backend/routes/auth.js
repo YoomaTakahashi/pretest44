@@ -40,7 +40,7 @@ router.post('/login',async (req,res) => {
             {id_member:m.id_member,username:m.username,role:m.role},JWT_SECRET,{expiresIn:'24h'}
         )
         const statusPw = m.role === 'ผู้รับการประเมินผล' && m.statusPw === 'n'
-        res.json({rrole:m.role,token,statusPw})
+        res.json({role:m.role,token,statusPw})
     } catch (error) {
         console.error("error login",error);
         res.status(500).json({message:"Error login"})

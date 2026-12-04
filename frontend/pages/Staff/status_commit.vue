@@ -4,7 +4,7 @@
             <v-container>   
                 <v-row>
                     <v-col cols="12" md="12">
-                        <page-header title="ผลการประเมินของกรรมการประเมิน" subtitle="ตรวจสอบผลการประเมินของกรรมการประเมิน" icon="mdi-progress-check"></page-header>
+                        <page-header title="สถานะการประเมินของกรรมการประเมิน" subtitle="ตรวจสอบสถานะการประเมินของกรรมการประเมิน" icon="mdi-progress-check"></page-header>
 
                         <v-card rounded="xl" elevation="3" class="mb-4">
                             <v-list bg-color="transparent">

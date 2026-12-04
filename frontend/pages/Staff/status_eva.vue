@@ -4,14 +4,14 @@
             <v-container>   
                 <v-row>
                     <v-col cols="12" md="12">
-                        <page-header title="ผลการประเมินของผู้รับการประเมิน" subtitle="ตรวจสอบผลการประเมินของผู้รับการประเมิน" icon="mdi-progress-check"></page-header>
+                        <page-header title="สถานะการประเมินของผู้รับการประเมิน" subtitle="ตรวจสอบสถานะการประเมินของผู้รับการประเมิน" icon="mdi-progress-check"></page-header>
 
                         <v-alert v-if="danger" type="error" class="my-3" density="compact">{{ danger }}</v-alert>
 
                         <v-card class="mt-3" rounded="xl" elevation="3">
                             <div class="d-flex ma-2 align-center">
                                 <v-icon icon="mdi-progress-check"></v-icon>
-                                <div class="text-title-large font-weight-bold">ผลการประเมินของผู้รับการประเมิน</div>
+                                <div class="text-title-large font-weight-bold">สถานะการประเมินของผู้รับการประเมิน</div>
                             </div>
                             <v-text-field class="ma-2" v-model="search" variant="outlined" label="ค้นหา"></v-text-field>
                             <v-table hover>
