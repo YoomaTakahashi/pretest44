@@ -3,15 +3,15 @@
         <PageHeader title="หน้าหลักผู้รับการประเมินผล" subtitle="แสดงข้อมูลเชิงสถิติของผู้รับการประเมินผล" icon="mdi-view-dashboard" color="#7d0c14"></PageHeader>
 
         <v-row>
-            <v-col cols="12" md="4" v-for="(b,i) in box" :key="b">
-                <v-card :color="cards[i].color" elevation="4" rounded="lg" class="pa-4">
+            <v-col cols="12" md="4" v-for="(b,i) in box" :key="b.title">
+                <v-card :color="cards[i].color" elevation="4" variant="tonal" rounded="xl" class="pa-4">
                     <div class="d-flex align-center">
                         <v-avatar :color="cards[i].color" size="56" class="me-4">
                             <v-icon :icon="cards[i].icon" color="white" size="28"></v-icon>
                         </v-avatar>
                         <div>
                             <div class="text-body-medium">{{ b.title }}</div>
-                            <div class="text-headline-large font-weight-bold">{{ b.title }}</div>
+                            <div class="text-headline-large font-weight-bold">{{ b.value }}</div>
                         </div>
                     </div>
                 </v-card>

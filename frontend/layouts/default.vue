@@ -1,6 +1,6 @@
 <template>
-    <v-app>
-        <v-app-bar :color="bg(user.role)" flat elevation="4" class="rounded-b">
+    <v-app >
+        <v-app-bar :color="bg(user.role)" flat elevation="4" class="rounded-b no-p">
             <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
             <v-toolbar-title class="font-weight-bold">NTC EVALUATION SYSTEM</v-toolbar-title>
             <v-spacer></v-spacer>
@@ -9,7 +9,7 @@
             <v-btn variant="text" @click="logout" icon="mdi-logout"></v-btn>
         </v-app-bar>
 
-        <v-navigation-drawer app color="#404040" width="260" v-model="drawer" :temporary="isMobile" :permanent="!isMobile" >
+        <v-navigation-drawer app color="#404040" class="no-p" width="260" v-model="drawer" :temporary="isMobile" :permanent="!isMobile" >
             <v-list density="comfortable">
                 <v-list-item>
                     <v-list-item-title class="font-weight-bold">NTC EVALUATION SYSTEM</v-list-item-title>

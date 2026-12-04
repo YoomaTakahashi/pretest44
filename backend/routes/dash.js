@@ -13,8 +13,8 @@ router.get('/eva',verifyToken,requireRole('ผู้รับการประ�
         res.json({
             box:[
                 {title:'แบบประเมินทั้งหมด',value:evaCount.total || 0},
-                {title:'แบบประเมินที่ประเมินผลแล้ว',value:evaCount.total > 0 ? `${(y.total*100/evaCount.total).toFexed(2)}%` : '00.00%'},
-                {title:'แบบประเมินที่ยังไม่ได้ประเมิน',value:evaCount.total > 0 ? `${(n.total*100/evaCount.total).toFexed(2)}%` : '00.00%'},
+                {title:'แบบประเมินที่ประเมินผลแล้ว',value:evaCount.total > 0 ? `${(y.total*100/evaCount.total).toFixed(2)}%` : '00.00%'},
+                {title:'แบบประเมินที่ยังไม่ได้ประเมิน',value:evaCount.total > 0 ? `${(n.total*100/evaCount.total).toFixed(2)}%` : '00.00%'},
             ]
         })
     } catch (error) {

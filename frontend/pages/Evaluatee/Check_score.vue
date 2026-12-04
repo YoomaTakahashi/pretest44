@@ -7,11 +7,11 @@
                 <v-card :to="m.to" elevation="4" rounded="xl" class="pa-5">
                     <div class="d-flex align-center">
                         <v-avatar :color="m.color" size="56" >
-                            <v-icon :icon="m.icon" size="32"></v-icon>
+                            <v-icon :icon="m.icon" color="white" size="32"></v-icon>
                         </v-avatar>
                         <div>
-                            <div class="text-headline-small font-weight-bold">{{ m.title }}</div>
-                            <div class="text-title-small text-phasis">{{ m.detail }}</div>
+                            <div class="text-title-large font-weight-bold">{{ m.title }}</div>
+                            <div class="text-body-medium text-medium-emphasis">{{ m.detail }}</div>
                         </div>
                     </div>
                 </v-card>
