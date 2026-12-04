@@ -57,7 +57,7 @@ const logout = ()=>{
 }
 
 const roles: Record<string,[string,string][]>={
-    '':[
+    'ฝ่ายบุคลากร':[
         ['หน้าหลัก','/Staff/'],
         ['จัดการผู้รับการประเมิน','/Staff/Manage_eva'],
         ['จัดการกรรมการประเมิน','/Staff/Manage_commit'],

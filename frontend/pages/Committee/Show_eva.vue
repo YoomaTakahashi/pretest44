@@ -25,7 +25,8 @@
                                 <tbody>
                                     <tr v-for="(items,index) in result" :key="items.id_eva">
                                         <td class="text-center">{{ index+1 }}</td>
-                                        <td class="text-center">{{ items.name_doc }}</td>
+                                        <td class="text-center">{{ items.fname }}</td>
+                                        <td class="text-center">{{ items.lname }}</td>
                                         <td class="text-center">{{ formatDate(items.day_eva) }}</td>
                                         <td class="text-center">รอบที่ {{ items.round_sys }} ปี {{ items.year_sys }}</td>
                                         <td class="text-center">

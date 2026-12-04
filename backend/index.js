@@ -52,6 +52,21 @@ app.use('/api/Eva/table',table)
 const show = require('./routes/Commit/show')
 app.use('/api/Commit/show',show)
 
+const save = require('./routes/Commit/save')
+app.use('/api/Commit/save',save)
+
+const check = require('./routes/Commit/check')
+app.use('/api/Commit/check',check)
+
+const score_member3 = require('./routes/Commit/score_member3')
+app.use('/api/Commit/score_member3',score_member3)
+
+const score_commit3 = require('./routes/Commit/score_commit3')
+app.use('/api/Commit/score_commit3',score_commit3)
+
+const signature = require('./routes/Commit/signature')
+app.use('/api/Commit/signature',signature)
+
 
 app.use((req,res)=> res.status(404).json({message:"Route not found"}))
 app.listen(3001,()=>{
