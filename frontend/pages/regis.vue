@@ -58,6 +58,7 @@
 
 <script setup lang="ts">
 import axios from 'axios'
+import { api } from '~/API/base'
 
 definePageMeta({
     layout: false
@@ -106,8 +107,11 @@ const saveMember = async()=>{
     formdata.append('pic_user',pic_user.value!)
     formdata.append('form',JSON.stringify(form.value))
     try {
-        await axios.post()
+        await axios.post(`${api}/auth/regis`,formdata)
+        alert('ทำรายการสำเร็จ')
+        navigateTo('/',{replace:true})
     } catch (error) {
+        console.error("Error regis",error);
         
     }
 }
