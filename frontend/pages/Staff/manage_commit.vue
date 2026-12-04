@@ -6,7 +6,7 @@
                     <v-col cols="12" md="12">
                         <page-header title="จัดการกรรมการประเมิน" subtitle="จัดการข้อมูลกรรมการประเมิน" icon="mdi-account-star"></page-header>
 
-                        <v-alert v-if="danger" type="error" class="my-3" density="compact">{{ danger }}</v-alert>
+                        <v-alert v-if="danger" variant="tonal" type="error" class="my-3" density="compact">{{ danger }}</v-alert>
 
                         <v-card rounded="xl" elevation="3">
                             <v-card-title>
@@ -104,6 +104,7 @@ const error = ref<Record<string,string>>({})
 const pic_user = ref<File | null>(null)
 const search = ref('')
 const danger = ref('')
+const role = ref('กรรมการประเมิน')
 const dataResult = ref([])
 const show = ref(false)
 const form = ref({
@@ -158,6 +159,7 @@ const saveMember = async()=>{
         email:f.email,
         username:f.username,
         password:f.password,
+        role:role.value,
         ...(f.password ? {password:f.password}:null)
     }
     try {

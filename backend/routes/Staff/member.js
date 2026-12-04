@@ -13,7 +13,7 @@ router.post('/save',verifyToken,requireRole('ฝ่ายบุคลากร')
             return res.status(400).json({message:'กรุณากรอกรหัสผ่านเพื่อบันทีก'})
         }
         const hash = await bc.hash(password,10)
-        const [rows] = await db.query(`insert into tb_member(fname,lname,email,username,password,role,statusPw) values(?,?,?,?,?,'ผู้รับการประเมิน','n')`,[fname,lname,email,username,hash])
+        const [rows] = await db.query(`insert into tb_member(fname,lname,email,username,password,role,statusPw) values(?,?,?,?,?,?,'n')`,[fname,lname,email,username,hash,role])
         res.json({rows,message:"save success"})
     } catch (error) {
         console.error("error save",error);
@@ -45,7 +45,7 @@ router.put('/resetPw/:id_member',verifyToken,requireRole('ฝ่ายบุค�
     try {
         
         const {id_member} = req.params
-        const [rows] = await db.query(`select role from tb_member where id_member`,[id_member])
+        const [rows] = await db.query(`select role from tb_member where id_member=?`,[id_member])
         const m = rows[0]
         if(m.role === 'ฝ่ายบุคลากร'){
             return res.status(403).json({message:"ไม่สามารถรีเซ็ตรหัสผ่านฝ่ายบุคลากรได้"})

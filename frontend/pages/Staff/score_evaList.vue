@@ -6,7 +6,7 @@
                     <v-col cols="12" md="12">
                         <page-header title="ผลการประเมินของผู้รับการประเมิน" subtitle="ตรวจสอบผลการประเมินของผู้รับการประเมิน" icon="mdi-clipboard-outline"></page-header>
 
-                        <v-alert v-if="danger" type="error" class="my-3" density="compact">{{ danger }}</v-alert>
+                        <v-alert v-if="danger" variant="tonal" type="error" class="my-3" density="compact">{{ danger }}</v-alert>
 
                         <v-card class="mt-3" rounded="xl" elevation="3">
                             <div class="d-flex ma-2 align-center">

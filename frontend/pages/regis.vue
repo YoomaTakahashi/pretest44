@@ -35,7 +35,7 @@
                                             <v-select label="ประเภทสมาชิก" v-model="form.role" :error-messages="error.role" variant="outlined" rounded="lg" prepend-inner-icon="mdi-account-group" :items="typeR"></v-select>
                                         </v-col>
                                         <v-col cols="12" md="6">
-                                            <v-select label="รูปภาพสมาชิก" v-model="pic_user" :error-messages="error.pic_user" variant="outlined" rounded="lg" prepend-inner-icon="mdi-account-group" accept=".png , .jpg" hint="รองรับเฉพาะไฟล์ PNG และ JPG" persistent-hint></v-select>
+                                            <v-file-input label="รูปภาพสมาชิก" v-model="pic_user" :error-messages="error.pic_user" variant="outlined" rounded="lg" prepend-icon="" accept=".png , .jpg" hint="รองรับเฉพาะไฟล์ PNG และ JPG" persistent-hint></v-file-input>
                                         </v-col>
                                     </v-row>
                                     <v-row>

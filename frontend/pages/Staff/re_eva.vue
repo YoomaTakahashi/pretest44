@@ -34,11 +34,11 @@
                                 </tbody>
                             </v-table>
 
-                            <v-alert class="my-2" color="info" type="info" icon="mdi-account-school">{{ result.length }}</v-alert>
+                            <v-card class="ma-4 pa-5 text-end" color="info"><v-icon icon="mdi-account-school"></v-icon> ผู้รับการประเมินทั้งหมด {{ result.length }} คน</v-card>
                         </v-card>
                         <div class="text-center no-p mt-4">
-                            <v-btn  color="warning" variant="tonal" prepend-icon="mdi-printer" @click="print()">พิมพ์</v-btn>
-                            <v-btn  color="grey" variant="outlined" prepend-icon="mdi-arrow-left" to="/Staff/report">ย้อนกลับ</v-btn>
+                            <v-btn color="warning" class="ma-2" variant="tonal" prepend-icon="mdi-printer" @click="print()">พิมพ์</v-btn>
+                            <v-btn color="grey" class="ma-2"  variant="outlined" prepend-icon="mdi-arrow-left" to="/Staff/report">ย้อนกลับ</v-btn>
                         </div>
                     </v-col> 
                 </v-row>

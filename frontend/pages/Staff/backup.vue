@@ -28,14 +28,14 @@
                                 <v-alert v-if="error" type="error" class="my-4" density="compact">{{ error }}</v-alert>
 
                                 <v-row>
-                                    <v-col cols="12" md="6">
-                                        <v-checkbox v-for="t in tables" :key="t.name" :label='t.name' :value="t.name" v-model="selected" density="compact" hide-details></v-checkbox>
+                                    <v-col cols="12" md="6" v-for="t in tables">
+                                        <v-checkbox :key="t.name" :label='t.name' color="primary" :value="t.name" v-model="selected" density="compact" hide-details></v-checkbox>
                                     </v-col>
                                 </v-row>
 
                                 <v-divider class="my-4"></v-divider>
 
-                                <v-btn variant="flat" class="text-white" :loading="loading" :disabled="selected.length === 0" append-icon="mdi-download" @click="backUp">สำรองข้อมูล</v-btn>
+                                <v-btn variant="flat" color="primary" class="text-white" :loading="loading" :disabled="selected.length === 0" append-icon="mdi-download" @click="backUp">สำรองข้อมูล</v-btn>
                             </v-card-text>
                         </v-card>
                     </v-col> 
@@ -74,8 +74,6 @@ const backUp = async()=>{
         link.download = 'database-backup.sql'
         link.click()
         URL.revokeObjectURL(link.href)
-        
-        alert('ทำรายการสำเร็จ')
     } catch (err:any) {
         console.error("Error save",err);
         error.value = 'ไม่สามารถสำรองข้อมูลได้'

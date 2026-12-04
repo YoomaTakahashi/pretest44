@@ -4,30 +4,29 @@
 
         <v-row>
             <v-col cols="12" md="4" v-for="b in box" :key="b">
-                <v-card :color="b.color" elevation="4" rounded="lg" class="pa-4">
+                <v-card :color="b.color" variant="tonal" elevation="4" rounded="lg" class="pa-4">
                     <div class="d-flex align-center">
                         <v-avatar :color="b.color" size="56" class="me-4">
                             <v-icon :icon="b.icon" color="white" size="28"></v-icon>
                         </v-avatar>
                         <div>
                             <div class="text-body-medium">{{ b.title }}</div>
-                            <div class="text-headline-large font-weight-bold">{{ b.title }}</div>
+                            <div class="text-headline-large font-weight-bold">{{ b.value }}</div>
                         </div>
                     </div>
                 </v-card>
             </v-col>
         </v-row>
-
         <v-row>
             <v-col cols="12" md="4" v-for="b in box2" :key="b">
-                <v-card :color="b.color" elevation="4" rounded="lg" class="pa-4">
+                <v-card :color="b.color" variant="tonal" elevation="4" rounded="lg" class="pa-4">
                     <div class="d-flex align-center">
                         <v-avatar :color="b.color" size="56" class="me-4">
                             <v-icon :icon="b.icon" color="white" size="28"></v-icon>
                         </v-avatar>
                         <div>
                             <div class="text-body-medium">{{ b.title }}</div>
-                            <div class="text-headline-large font-weight-bold">{{ b.title }}</div>
+                            <div class="text-headline-large font-weight-bold">{{ b.value }}</div>
                         </div>
                     </div>
                 </v-card>

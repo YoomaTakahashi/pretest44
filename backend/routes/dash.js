@@ -35,12 +35,12 @@ router.get('/staff',verifyToken,requireRole('ฝ่ายบุคลากร')
             box:[
                 {title:'ฝ่ายบุคลากร',value:staff.total || 0,color:'#647687',icon:'mdi-account-tie'},
                 {title:'ผู้รับการประเมินผล',value:eva.total || 0,color:'#4453ae',icon:'mdi-account-school'},
-                {title:'กรรมการประเมิน',value:commit.total || 0,color:'#7d0c14',icon:'mdi-account-star'},
+                {title:'กรรมการประเมิน',value:commit.total || 0,color:'#007fff',icon:'mdi-account-star'},
             ],
             box2:[
                 {title:'แบบประเมินทั้งหมด',value:evaCount.total || 0,color:'#009488',icon:'mdi-file-document-multiple'},
-                {title:'แบบประเมินที่ประเมินผลแล้ว',value:evaCount.total > 0 ? `${(y.total*100/evaCount.total).toFexed(2)}%` : '00.00%',color:'success',icon:'mdi-check-circle'},
-                {title:'แบบประเมินที่ยังไม่ได้ประเมิน',value:evaCount.total > 0 ? `${(n.total*100/evaCount.total).toFexed(2)}%` : '00.00%',color:'error',icon:'mdi-file-document-alert'},
+                {title:'แบบประเมินที่ประเมินผลแล้ว',value:evaCount.total > 0 ? `${(y.total*100/evaCount.total).toFixed(2)}%` : '00.00%',color:'success',icon:'mdi-check-circle'},
+                {title:'แบบประเมินที่ยังไม่ได้ประเมิน',value:evaCount.total > 0 ? `${(n.total*100/evaCount.total).toFixed(2)}%` : '00.00%',color:'error',icon:'mdi-file-document-alert'},
             ]
         })
     } catch (error) {

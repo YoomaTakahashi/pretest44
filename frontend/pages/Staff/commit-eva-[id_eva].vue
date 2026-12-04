@@ -6,9 +6,9 @@
                     <v-col cols="12" md="12">
                         <page-header title="เพิ่มกรรมการประเมิน" subtitle="จับคู่กรรมการ 3 คนกับแบบประเมิน" icon="mdi-account-group"></page-header>
 
-                        <v-card rounded="xl" elevation="3" class="mb-4">
+                        <v-card rounded="xl" elevation="3" class="mb-4 pa-4">
                             <v-list bg-color="transparent">
-                                <v-list-item :title="`ผู้รับการประเมิน: ${header.fname} ${header.lname}`" :subtitle="`รอบการประเมิน: ${header.round_sys} ${header.year_sys}`" prepend-icon="mdi-account-school" class="text-black px-0"></v-list-item>
+                                <v-list-item :title="`ผู้รับการประเมิน: ${header.fname} ${header.lname}`" :subtitle="`รอบการประเมิน: ${header.round_sys} / ปี: ${header.year_sys}`" prepend-icon="mdi-account-school" class="text-black px-0"></v-list-item>
                             </v-list>
                         </v-card>
 

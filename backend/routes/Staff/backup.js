@@ -27,12 +27,11 @@ router.get('/show',verifyToken,requireRole('ฝ่ายบุคลากร'),
 router.post('/save',verifyToken,requireRole('ฝ่ายบุคลากร'),async(req,res)=>{
     try {
         const selected = req.body?.tables
-        const exists = (await getTable()).map((t)=>(t.name))
+        const exists = (await getTable()).map((t)=>t.name)
 
-        if(!Array.isArray(selected) || selected.length === 0 || selected.every((t)=> exists.includes(t))){
+        if(!Array.isArray(selected) || selected.length === 0 || !selected.every((t)=> exists.includes(t))){
             return res.status(400).json({message:"ตารางไม่มีจริง"})
         }
-
         const line = [
             `-- NTC EVALUATION SYSTEM database-backup`,
             `-- Generate at ${new Date().toISOString()}`,
@@ -49,7 +48,7 @@ router.post('/save',verifyToken,requireRole('ฝ่ายบุคลากร')
             line.push(mysql.format(`DROP TABLE IF EXISTS ??;`,[table]))
             line.push(`${create['Create Table']};`)
             for(const row of rows){
-                line.push(mysql.format(`insert into ?? SET ?;`,[table,rows]))
+                line.push(mysql.format(`insert into ?? SET ?;`,[table,row]))
             }
             line.push('')
         }
