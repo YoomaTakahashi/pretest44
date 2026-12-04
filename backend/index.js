@@ -29,6 +29,12 @@ app.use('/api/auth',auth)
 const selfeva = require('./routes/Eva/selfeva')
 app.use('/api/Eva/selfeva',selfeva)
 
+const score_member = require('./routes/Eva/score_member')
+app.use('/api/Eva/score_member',score_member)
+
+const score_commit = require('./routes/Eva/score_commit')
+app.use('/api/Eva/score_commit',score_commit)
+
 //----------------------------------------------------------------commit-api----------------------------------------------------\\
 
 app.use((req,res)=> res.status(404).json({message:"Route not found"}))

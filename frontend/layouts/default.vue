@@ -44,7 +44,7 @@ import { api } from './API/base';
 import { useDisplay } from 'vuetify';
 
 const user = ref<any>({})
-const drawer = ref(true)
+const drawer = ref(false)
 const {mdAndDown} = useDisplay()
 const isMobile = computed(()=> mdAndDown.value)
 

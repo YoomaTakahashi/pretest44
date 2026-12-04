@@ -4,7 +4,7 @@
 
         <v-form v-if="user.status_eva === 1" @submit.prevent="saveScore">
             <v-card elevation="5" rounded="xl" class="pa-4">
-                <v-list-item :title="`${user.fname}-${user.lanme}`" :subtitle="`รอบที่${user.round_sys} ปี ${user.year_sys}`" prepend-icon="mdi-accout-circle"> </v-list-item>
+                <v-list-item :title="`${user.fname}-${user.lname}`" :subtitle="`รอบที่${user.round_sys} ปี ${user.year_sys}`" prepend-icon="mdi-account-circle"> </v-list-item>
             </v-card>
 
             <v-card elevation="5" rounded="xl" v-for="(topic,t) in topics" :key="topic.id_topic" class="mt-4" >
@@ -35,8 +35,8 @@
                 <v-btn  color="#7d0c14" prepend-icon="mdi-content-save" type="submit">บันทึกคะแนน</v-btn>
             </div>
         </v-form>
-        <v-alert v-else-if="user.status_eva === 2 || user.status_eva === 3" rounded="lg" type="success" color="green">ประเมินสำเร็จ</v-alert>
-        <v-alert v-else rounded="lg" type="error">ประเมินสำเร็จ</v-alert>
+        <v-alert v-else-if="user.status_eva === 2 || user.status_eva === 3" variant="tonal" rounded="lg" type="success" color="green">ประเมินสำเร็จ</v-alert>
+        <v-alert v-else rounded="lg" type="error" variant="tonal">ยังไม่มีแบบประเมิน</v-alert>
         <div class="text-center mt-4" v-if="user.status_eva === 2 || user.status_eva === 3">
             <v-btn  color="grey" variant="outlined" prepend-icon="mdi-arrow-left" to="/Evaluatee/Check_score">ตรวจสอบคะแนน</v-btn>
         </div>
@@ -84,7 +84,7 @@ const saveScore = async()=>{
                 id_indicate:i.id_indicate,
                 score:i.score,
                 detail_eva:i.detail_eva,
-                file_eva:file ? `file_${key}` :null
+                file_key:file ? `file_${key}` :null
             }
         })
     )
