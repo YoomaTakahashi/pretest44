@@ -47,7 +47,7 @@ router.post('/login',async (req,res) => {
     }
 })
 
-router.get('/reset',verifyToken,requireRole('ผู้รับการประเมินผล'),async(req,res)=>{
+router.put('/reset',verifyToken,requireRole('ผู้รับการประเมินผล'),async(req,res)=>{
     try {
         const id_member =req.user.id_member
         const {oldPw,newPw} = req.body
