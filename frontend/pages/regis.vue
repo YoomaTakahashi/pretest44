@@ -2,7 +2,7 @@
     <v-app class="bg-style">
         <v-main class="d-flex align-center">
             <v-container>   
-                <v-row justify="center">
+                <v-row justify="center" align="center">
                     <v-col cols="12" md="12">
                         <v-card rounded="xl" elevation="3">
                             <v-card-title>
