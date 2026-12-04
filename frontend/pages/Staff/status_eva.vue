@@ -4,14 +4,14 @@
             <v-container>   
                 <v-row>
                     <v-col cols="12" md="12">
-                        <page-header title="ผลการประเมินของผู้รับการประเมิน" subtitle="ตรวจสอบผลการประเมินของผู้รับการประเมิน" icon="mdi-progress-check"></page-header>
+                        <page-header title="สถานะการประเมินของผู้รับการประเมิน" subtitle="ตรวจสอบสถานะการประเมินของผู้รับการประเมิน" icon="mdi-progress-check"></page-header>
 
-                        <v-alert v-if="danger" type="error" class="my-3" density="compact">{{ danger }}</v-alert>
+                        <v-alert v-if="danger" variant="tonal" type="error" class="my-3" density="compact">{{ danger }}</v-alert>
 
                         <v-card class="mt-3" rounded="xl" elevation="3">
                             <div class="d-flex ma-2 align-center">
                                 <v-icon icon="mdi-progress-check"></v-icon>
-                                <div class="text-title-large font-weight-bold">ผลการประเมินของผู้รับการประเมิน</div>
+                                <div class="text-title-large font-weight-bold">สถานะการประเมินของผู้รับการประเมิน</div>
                             </div>
                             <v-text-field class="ma-2" v-model="search" variant="outlined" label="ค้นหา"></v-text-field>
                             <v-table hover>
@@ -22,7 +22,7 @@
                                         <th class="text-center">รอบการประเมิน</th>
                                         <th class="text-center">วันที่ออกแบบประเมิน</th>
                                         <th class="text-center">สถานะการประเมิน</th>
-                                        <th class="text-center">รายละเอียด</th>
+                                        <!-- <th class="text-center">รายละเอียด</th> -->
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -32,12 +32,11 @@
                                         <td class="text-center">รอบการประเมินที่: {{ items.round_sys }} / ปี: {{ items.year_sys }}</td>
                                         <td class="text-center">{{ formatDate(items.day_eva) }}</td>
                                         <td class="text-center"><v-btn class="ma-1" size="small" :color="bg(items.status_eva)"  variant="tonal" :prepend-icon="icon(items.status_eva)">{{ items.status_eva === 1 ? 'รอการประเมินตนเอง': items.status_eva === 2 ? 'รอกรรมการประเมิน' : 'ประเมินสำเร็จ' }}</v-btn></td>
-                                        <td class="text-center">
+                                        <!-- <td class="text-center">
                                             <center>
-                                                <v-btn rounded="circle" class="ma-1" size="small" color="warning" variant="tonal" icon="mdi-pencil" @click="edit(items)"></v-btn>
-                                                <v-btn rounded="circle" class="ma-1" size="small" color="error" variant="tonal" icon="mdi-delete" @click="del(items.id_eva)"></v-btn>
+                                                <v-btn rounded="circle" class="ma-1" size="small" color="info" variant="tonal" icon="mdi-magnify" @click="go(items.id_eva)"></v-btn>
                                             </center>
-                                        </td>
+                                        </td> -->
                                     </tr>
                                     <tr>
                                         <td class="text-center text-body-medium text-medium-emphasis" colspan="12" v-if="result.length === 0">ไม่พบข้อมูล</td>

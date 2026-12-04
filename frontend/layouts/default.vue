@@ -29,7 +29,7 @@
             </v-list>
         </v-navigation-drawer>
 
-        <v-main>
+        <v-main class="print-full">
             <v-container fluid class="py-2">
                 <slot></slot>
             </v-container>
@@ -121,7 +121,7 @@ const bg = (role:string) =>{
 
 <style scoped>
 @media print {
-    v-app-bar,v-btn,.no-p{
+    .v-app-bar,.v-btn,.no-p{
         display: none !important;
         margin: 0 !important;
         margin-top: 0 !important;

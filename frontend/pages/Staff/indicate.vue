@@ -6,7 +6,7 @@
                     <v-col cols="12" md="12">
                         <page-header title="จัดการตัวชี้วัดการประเมิน" subtitle="จัดการข้อมูลตัวชี้วัดการประเมิน" icon="mdi-chart-box-outline"></page-header>
 
-                        <v-alert v-if="danger" type="error" class="my-3" density="compact">{{ danger }}</v-alert>
+                        <v-alert v-if="danger" variant="tonal" type="error" class="my-3" density="compact">{{ danger }}</v-alert>
 
                         <v-card rounded="xl" elevation="3">
                             <v-card-title>

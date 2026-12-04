@@ -1,5 +1,5 @@
 <template>
-    <v-container>
+    <v-container class="print-full">
         <PageHeader title="รายงานผลการประเมิน" subtitle="ผลการประเมินและลายเซ็นของกรรมการประเมิน" icon="mdi-file-document-multiple" color="#7d0c14"></PageHeader>
 
         <v-form v-if="user.status_eva === 3">
@@ -47,7 +47,7 @@
                 </v-row>
             </v-card>
 
-            <div class="text-center mt-6 d-print-none">
+            <div class="text-center mt-6 no-p">
                 <v-btn  color="warning" prepend-icon="mdi-content-save" @click="print()">พิมพ์</v-btn>
             </div>
         </v-form>
@@ -99,6 +99,51 @@ onMounted(fetch)
 
 </script>
 
+<style>
+@media print{
+    .v-main:has(.print-full){
+        padding: 0 !important;
+    }
+
+    .v-main:has(.print-full) > .v-container{
+        padding: 0 !important;
+    }
+
+    .print-full{
+        max-width: none !important;
+        padding: 0 !important;
+    }
+
+    .print-full .v-card{
+        width: 100% !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+    }
+
+    .print-full .v-table{
+        width: 100% !important;
+    }
+}
+
+
+</style>
+
 <style scoped>
+@media print {
+    .v-app-bar,.v-btn,.no-p{
+        display: none !important;
+        margin: 0 !important;
+        margin-top: 0 !important;
+        padding: 0 !important;
+        width: 0 !important;
+    }
+}
+
+@media print {
+    td,th,.v-icon,.v-card-title,.v-alert,.v-card {
+        border: 1px solid black !important;
+        color: black !important;
+    }
+}
 
 </style>

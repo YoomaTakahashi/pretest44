@@ -6,7 +6,7 @@
                     <v-col cols="12" md="12">
                         <page-header title="จัดการผู้รับการประเมินผล" subtitle="จัดการข้อมูลผู้รับการประเมินผล" icon="mdi-account-school"></page-header>
 
-                        <v-alert v-if="danger" type="error" class="my-3" density="compact">{{ danger }}</v-alert>
+                        <v-alert v-if="danger" variant="tonal" type="error" class="my-3" density="compact">{{ danger }}</v-alert>
 
                         <v-card rounded="xl" elevation="3">
                             <v-card-title>
@@ -106,6 +106,7 @@ const search = ref('')
 const danger = ref('')
 const dataResult = ref([])
 const show = ref(false)
+const role = ref('ผู้รับการประเมินผล')
 const form = ref({
     id_member:null,
     fname:'',
@@ -158,6 +159,7 @@ const saveMember = async()=>{
         email:f.email,
         username:f.username,
         password:f.password,
+        role:role.value,
         ...(f.password ? {password:f.password}:null)
     }
     try {

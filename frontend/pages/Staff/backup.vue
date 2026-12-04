@@ -25,15 +25,17 @@
 
                                 <v-divider class="my-4"></v-divider>
 
+                                <v-alert v-if="error" type="error" class="my-4" density="compact">{{ error }}</v-alert>
+
                                 <v-row>
-                                    <v-col cols="12" md="6">
-                                        <v-checkbox v-for="t in tables" :key="t.name" :label='t.name' :value="t.name" v-model="selected" density="compact" hide-details></v-checkbox>
+                                    <v-col cols="12" md="6" v-for="t in tables">
+                                        <v-checkbox :key="t.name" :label='t.name' color="primary" :value="t.name" v-model="selected" density="compact" hide-details></v-checkbox>
                                     </v-col>
                                 </v-row>
 
                                 <v-divider class="my-4"></v-divider>
 
-                                <v-btn variant="flat" class="text-white" :loading="loading" :disabled="selected.length === 0" append-icon="mdi-download" @click="backUp">สำรองข้อมูล</v-btn>
+                                <v-btn variant="flat" color="primary" class="text-white" :loading="loading" :disabled="selected.length === 0" append-icon="mdi-download" @click="backUp">สำรองข้อมูล</v-btn>
                             </v-card-text>
                         </v-card>
                     </v-col> 
@@ -48,46 +50,53 @@ import axios from 'axios'
 import { api, staff } from '~/API/base'
 import PageHeader from '~/components/PageHeader.vue'
 
+const error = ref('')
 const tables = ref<{name: string}[]>([])
 const selected = ref<string[]>([])
+const loading = ref(false)
+
+const allSelect = computed(()=> selected.value.length > 0 || selected.value.length === tables.value.length)
+
+const toggleAll = ()=>{
+    selected.value = allSelect.value ? [] : tables.value.map((t)=>(t.name))
+}
 
 const token = import.meta.client ? localStorage.getItem('token'):null
 
 
-const saveMember = async()=>{
-    if(!validate())return
-    const f = form.value
+const backUp = async()=>{
+    error.value = ''
+    loading.value = true
     try {
-        f.id_topic
-        ? await axios.put(`${staff}/topic/update/${f.id_topic}`,f,{headers:{Authorization:`Bearer ${token}`}})
-        : await axios.post(`${staff}/topic/save`,f,{headers:{Authorization:`Bearer ${token}`}})
-        
-        alert('ทำรายการสำเร็จ')
-        await fetch()
-        await reset()
-        danger.value = ''
+        const res = await axios.post(`${staff}/backup/save`,{tables:selected.value},{headers:{Authorization:`Bearer ${token}`},responseType:'blob'})
+        const link = document.createElement('a')
+        link.href = URL.createObjectURL(res.data)
+        link.download = 'database-backup.sql'
+        link.click()
+        URL.revokeObjectURL(link.href)
     } catch (err:any) {
         console.error("Error save",err);
-        danger.value = err.response?.data?.message || 'จัดการข้อมูลไม่สำเร็จ'
+        error.value = 'ไม่สามารถสำรองข้อมูลได้'
+    }finally{
+        error.value = ''
+        loading.value = false
     }
 }
 
-const fetch = async()=>{
+const loadTable = async()=>{
     try {
-        const res = await axios.get(`${staff}/topic/show`,{headers:{Authorization:`Bearer ${token}`}})
-        dataResult.value = res.data
-    } catch (error) {
-        console.error("Error get",error);
-        
+        const res = await axios.get(`${staff}/backup/show`,{headers:{Authorization:`Bearer ${token}`}})
+        tables.value = res.data
+        selected.value = []
+    } catch (err:any) {
+        console.error("Error get",err);
+        error.value = 'ไม่สามารถโหลดชื่อตารางได่้'
     }
 }
 
 
-const edit = async(item:any)=>{
-    form.value = {...item}
-}
 
-onMounted(fetch)
+onMounted(loadTable)
 </script>
 
 <style scoped>
