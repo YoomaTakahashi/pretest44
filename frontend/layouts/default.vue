@@ -40,7 +40,7 @@
 
 <script setup lang="ts">
 import axios from 'axios'
-import { api } from './API/base';
+import { api } from '../API/base';
 import { useDisplay } from 'vuetify';
 
 const user = ref<any>({})
@@ -85,7 +85,7 @@ const roles: Record<string,[string,string][]>={
         // ['','/Evaluatee'],
     ],
 
-    'กรรมการประเมินผล':[
+    'กรรมการประเมิน':[
         ['รายชื่อผู้รับการประเมิน','/Committee/'],
         ['ดำเนินการประเมิน','/Committee/Show_eva'],
         ['ตรวจสอบและยืนยัน','/Committee/Check_confirm'],
@@ -105,6 +105,8 @@ const fetch = async()=>{
         user.value = res.data
     } catch (error) {
         console.error('Error Get',error)
+        localStorage.removeItem('token')
+        navigateTo('/',{replace:true})
     }
 }
 
@@ -112,7 +114,7 @@ onMounted(fetch)
 
 const bg = (role:string) =>{
     if(role === 'ฝ่ายบุคลากร')return '#647687'
-    if(role === 'กรรมการประเมินผล')return '#007fff'
+    if(role === 'กรรมการประเมิน')return '#007fff'
     if(role === 'ผู้รับการประเมินผล')return '#7d0c14'
 }
 </script>
