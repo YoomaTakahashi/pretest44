@@ -5,6 +5,7 @@ const jwt = require('jsonwebtoken')
 const JWT_SECRET = process.env.JWT_SECRET
 const db = require('../db')
 const bc = require('bcrypt')
+const { verifyToken, requireRole } = require('../Middleware/authmiddleware')
 const router = express.Router()
 
 router.post('/regis',async (req,res) => {
@@ -43,6 +44,27 @@ router.post('/login',async (req,res) => {
     } catch (error) {
         console.error("error login",error);
         res.status(500).json({message:"Error login"})
+    }
+})
+
+router.put('/reset',verifyToken,requireRole('ผู้รับการประเมินผล'),async(req,res)=>{
+    try {
+        const id_member =req.user.id_member
+        const {oldPw,newPw} = req.body
+        const [rows] = await db.query(`select password from tb_member where id_member=? `,[id_member])
+        const m = rows[0]
+        if(!m || !oldPw || !(await bc.compare(oldPw,m.password))){
+            return res.status(400).json({message:"รหัสผ่านไม่ถูกต้อง"})
+        }
+        if(oldPw.trim() === newPw.trim()){
+            return res.status(400).json({message:"รหัสผ่านซำ้กัน"})
+        }
+        const hash = await bc.hash(newPw,10)
+        await db.query(`update tb_member set statusPw=? , password=? where id_member=?`,['y',hash,id_member])
+        res.status(201).json({message:'Put Password Sucess'})
+    } catch (error) {
+        console.error("error put",error);
+        res.status(500).json({message:"Error put"})
     }
 })
 
